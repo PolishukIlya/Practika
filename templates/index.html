@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfume Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="container">
+    <h2>Продукти</h2>
+
+    <!-- Пошук -->
+    <div class="search-bar">
+        <form method="get" action="{{ url_for('index') }}">
+            <input type="text" name="q" placeholder="Пошук товару" value="{{ request.args.get('q', '') }}">
+            <button class="btn" type="submit">Пошук</button>
+        </form>
+    </div>
+
+    <!-- Фільтри та сортування -->
+    <div class="filters">
+        <form method="get" action="{{ url_for('index') }}">
+            <input type="hidden" name="q" value="{{ request.args.get('q', '') }}">
+
+            <select name="category">
+                <option value="">Усі категорії</option>
+                {% for c in categories %}
+                    <option value="{{ c.id }}" {% if request.args.get('category', '') == c.id|string %}selected{% endif %}>
+                        {{ c.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="sort">
+                <option value="">Сортувати</option>
+                <option value="asc" {% if request.args.get('sort') == 'asc' %}selected{% endif %}>Ціна ↑</option>
+                <option value="desc" {% if request.args.get('sort') == 'desc' %}selected{% endif %}>Ціна ↓</option>
+            </select>
+
+            <button class="btn" type="submit">Фільтрувати</button>
+        </form>
+    </div>
+
+    <!-- Відображення продуктів -->
+    <div class="products">
+        {% if products %}
+            {% for p in products %}
+            <div class="card">
+                <img src="{{ url_for('static', filename='uploads/' ~ p.image) }}" alt="{{ p.name }}">
+                <h3>{{ p.name }}</h3>
+                <p>Ціна: {{ p.price }} грн</p>
+                <a class="btn" href="{{ url_for('product_page', id=p.id) }}">Деталі</a>
+                <a class="btn" href="{{ url_for('add_to_cart', id=p.id) }}">В кошик</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Товари не знайдено.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

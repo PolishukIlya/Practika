@@ -1,0 +1,16 @@
+<header>
+    <div class="logo">Perfume Shop</div>
+    <div class="nav-links">
+        <a href="/">Головна</a>
+        <a href="/cart">Кошик</a>
+        {% if session.user %}
+            {% if session.role == "admin" %}
+                <a href="/admin">Адмін</a>
+            {% endif %}
+            <a href="/logout">Вийти</a>
+        {% else %}
+            <a href="/login">Увійти</a>
+            <a href="/register">Реєстрація</a>
+        {% endif %}
+    </div>
+</header>

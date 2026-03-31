@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Логін</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">Perfume Shop</div>
+    <div class="nav-links">
+        <a href="/">Головна</a>
+        <a href="/cart">Кошик</a>
+        {% if session.user %}
+            {% if session.role == "admin" %}
+                <a href="/admin">Адмін</a>
+            {% endif %}
+            <a href="/logout">Вийти</a>
+        {% else %}
+            <a href="/login">Увійти</a>
+            <a href="/register">Реєстрація</a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="container">
+    <h2>Логін</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <input name="username" placeholder="Логін" required>
+        <input name="password" type="password" placeholder="Пароль" required>
+        <button class="btn">Увійти</button>
+    </form>
+
+    <p>Немає акаунту? <a href="/register">Зареєструватися</a></p>
+</div>
+
+</body>
+</html>

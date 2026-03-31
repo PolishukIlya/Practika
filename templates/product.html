@@ -1,0 +1,19 @@
+<link rel="stylesheet" href="/static/css/style.css">
+
+<header>
+    <div>Perfume Shop</div>
+    <div>
+        <a href="/">Головна</a>
+        <a href="/cart">Кошик</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <img src="/static/uploads/{{ product.image }}" alt="{{ product.name }}">
+        <h2>{{ product.name }}</h2>
+        <p style="font-size:20px; font-weight:bold;">{{ product.price }} грн</p>
+        <p>Якісний парфум з приємним ароматом. Ідеально підходить для щоденного використання.</p>
+        <a class="btn" href="{{ url_for('add_to_cart', id=product.id) }}">Додати в кошик</a>
+    </div>
+</div>

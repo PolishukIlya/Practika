@@ -1,0 +1,5 @@
+MYSQL_HOST = "localhost"
+MYSQL_USER = "parfume_user"
+MYSQL_PASSWORD = "1234"
+MYSQL_DB = "parfume_db"
+SECRET_KEY = "secret123"

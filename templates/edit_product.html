@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="/static/css/style.css">
+
+<header>
+    <div>Perfume Shop</div>
+    <div>
+        <a href="/">Головна</a>
+        <a href="/cart">Кошик</a>
+        {% if session.user %}
+            <a href="/logout">Вийти</a>
+        {% else %}
+            <a href="/login">Логін</a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="container">
+<form method="POST" enctype="multipart/form-data">
+<input name="name" placeholder="Назва">
+<input name="price" placeholder="Ціна">
+<input type="file" name="image">
+<button class="btn">Зберегти</button>
+</form>
+</div>

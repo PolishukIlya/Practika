@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Кошик</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="container">
+    <h2>Кошик</h2>
+
+    {% if items %}
+    <table class="cart-table">
+        <tr>
+            <th>Назва</th>
+            <th>Ціна</th>
+            <th>Дія</th>
+        </tr>
+        {% for i in items %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ i.price }} грн</td>
+            <td>
+                <a class="btn" href="/remove_from_cart/{{ i.id }}">Видалити</a>
+            </td>
+        </tr>
+        {% endfor %}
+        <tr>
+            <td><strong>Разом:</strong></td>
+            <td>{{ total }} грн</td>
+            <td>
+                <a class="btn" href="/checkout">Оформити замовлення</a>
+                <a class="btn" href="/clear_cart">Очистити кошик</a>
+            </td>
+        </tr>
+    </table>
+    {% else %}
+        <p>Ваш кошик порожній.</p>
+    {% endif %}
+</div>
+
+</body>
+</html>

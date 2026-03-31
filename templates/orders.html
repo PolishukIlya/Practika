@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Замовлення</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="container">
+    <h2>Список замовлень</h2>
+
+    <table class="cart-table">
+        <tr>
+            <th>ID</th>
+            <th>Користувач</th>
+            <th>Сума</th>
+            <th>Дата</th>
+            <th>Дії</th>
+        </tr>
+        {% for o in orders %}
+        <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.username }}</td>
+            <td>{{ o.total_price }} грн</td>
+            <td>{{ o.created_at }}</td>
+            <td>
+                <a class="btn" href="/admin/order/{{ o.id }}">Деталі</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

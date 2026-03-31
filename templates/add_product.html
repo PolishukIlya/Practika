@@ -1,0 +1,32 @@
+<link rel="stylesheet" href="/static/css/style.css">
+
+<header>
+    <div>Perfume Shop</div>
+    <div>
+        <a href="/">Головна</a>
+        <a href="/cart">Кошик</a>
+        {% if session.user %}
+            <a href="/logout">Вийти</a>
+        {% else %}
+            <a href="/login">Логін</a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="container">
+<form method="POST" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="Назва товару" required><br>
+    <input type="number" name="price" placeholder="Ціна" required><br>
+    <input type="file" name="image" required><br>
+
+    <label for="category">Категорія:</label>
+<select name="category" required>
+    <option value="">Оберіть категорію</option>
+    {% for c in categories %}
+        <option value="{{ c.id }}">{{ c.name }}</option>
+    {% endfor %}
+</select><br>
+
+    <button class="btn" type="submit">Додати товар</button>
+</form>
+</div>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адмін панель</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="container">
+    <h2>Адмін панель</h2>
+
+    <a class="btn" href="/admin/add">Додати продукт</a>
+    <a class="btn" href="/admin/orders">Замовлення</a>
+
+    <div class="products">
+        {% for p in products %}
+        <div class="product-card">
+            <img src="/static/uploads/{{ p.image }}" alt="{{ p.name }}">
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.price }} грн</p>
+            <a class="btn" href="/admin/edit/{{ p.id }}">Редагувати</a>
+            <a class="btn" href="/admin/delete/{{ p.id }}">Видалити</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

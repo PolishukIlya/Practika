@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/static/css/style.css">
+
+<header>
+    <div>Perfume Shop</div>
+    <div>
+        <a href="/admin">Адмінка</a>
+        <a href="/">Головна</a>
+    </div>
+</header>
+
+<div class="container">
+    <h2>Деталі замовлення</h2>
+
+    {% if not items %}
+        <p>У цьому замовленні немає товарів</p>
+    {% else %}
+        <div class="products">
+            {% for item in items %}
+            <div class="card">
+                <img src="/static/uploads/{{ item.image }}" alt="{{ item.name }}">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.price }} грн</p>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <a class="btn" href="/admin/orders">Повернутися до списку замовлень</a>
+</div>
